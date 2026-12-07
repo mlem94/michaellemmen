@@ -1,51 +1,245 @@
+
+
 <!DOCTYPE html>
-<html>
+
+<html lang="en">
+
 <head>
-<title>Michael Lemmen – Oil Paintings</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Michael Lemmen — Oil Paintings</title>
 
 <style>
 
-body{
-margin:0;
-font-family:Georgia,serif;
-background:white;
-color:#222;
+* {
+
+  box-sizing: border-box;
+
 }
 
-header{
-text-align:center;
-padding:60px 20px 30px 20px;
+body {
+
+  margin: 0;
+
+  font-family: Georgia, serif;
+
+  background: white;
+
+  color: #222;
+
 }
 
-h1{
-font-size:42px;
-margin-bottom:10px;
+header {
+
+  text-align: center;
+
+  padding: 50px 20px 30px;
+
 }
 
-.subtitle{
-font-size:18px;
-color:#666;
+h1 {
+
+  font-size: clamp(28px, 5vw, 42px);
+
+  margin: 0 0 10px;
+
 }
 
-.gallery{
-max-width:1100px;
-margin:auto;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:25px;
-padding:40px;
+.subtitle {
+
+  font-size: 17px;
+
+  color: #666;
+
 }
 
-.gallery img{
-width:100%;
-height:auto;
-display:block;
+.gallery {
+
+  max-width: 1200px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 28px;
+
+  padding: 30px;
+
 }
 
-footer{
-text-align:center;
-padding:60px 20px;
-color:#555;
+.gallery a {
+
+  display: block;
+
+}
+
+.gallery img {
+
+  width: 100%;
+
+  height: auto;
+
+  display: block;
+
+  cursor: pointer;
+
+}
+
+.detail {
+
+  max-width: 1100px;
+
+  margin: auto;
+
+  padding: 20px;
+
+}
+
+.back {
+
+  display: inline-block;
+
+  margin-bottom: 25px;
+
+}
+
+.zoom-container {
+
+  position: relative;
+
+  overflow: hidden;
+
+  width: fit-content;
+
+  max-width: 100%;
+
+  margin: auto;
+
+  cursor: zoom-in;
+
+}
+
+.zoom-container img {
+
+  display: block;
+
+  max-width: 100%;
+
+  max-height: 80vh;
+
+  width: auto;
+
+  height: auto;
+
+  transition: transform 0.15s ease;
+
+}
+
+.zoom-container.zoomed img {
+
+  transform: scale(2.5);
+
+}
+
+.zoom-container.zoomed {
+
+  cursor: zoom-out;
+
+}
+
+.details {
+
+  text-align: center;
+
+  padding: 20px 0;
+
+}
+
+.details h2 {
+
+  font-size: 24px;
+
+  font-weight: normal;
+
+}
+
+.hint {
+
+  color: #888;
+
+  font-size: 13px;
+
+}
+
+.navigation {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin: 25px 0;
+
+}
+
+a {
+
+  color: #555;
+
+  text-decoration: none;
+
+}
+
+a:hover {
+
+  text-decoration: underline;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 50px 20px;
+
+  color: #555;
+
+  font-size: 15px;
+
+}
+
+@media (max-width: 800px) {
+
+  .gallery {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    padding: 16px;
+
+  }
+
+  header {
+
+    padding: 40px 15px 25px;
+
+  }
+
+  .detail {
+
+    padding: 15px;
+
+  }
+
 }
 
 </style>
@@ -55,31 +249,215 @@ color:#555;
 <body>
 
 <header>
-<h1>Michael Lemmen</h1>
-<div class="subtitle">Original Oil Paintings</div>
+
+  <h1><a href="./" style="color:inherit">Michael Lemmen</a></h1>
+
+  <div class="subtitle">Original Oil Paintings</div>
+
 </header>
 
-<div class="gallery">
-
-<img src="inwood1.jpeg" alt="Oil painting by Michael Lemmen">
-<img src="OI1.jpg" alt="Oil painting by Michael Lemmen">
-<img src="webbys1.jpeg" alt="Oil painting by Michael Lemmen">
-<img src="station1.jpg" alt="Oil painting by Michael Lemmen">
-<img src="sedge.jpg" alt="Oil painting by Michael Lemmen">
-<img src="truck1.jpg" alt="Oil painting by Michael Lemmen">
-  
-</div>
+<main id="content"></main>
 
 <footer>
 
-<p>Contact</p>
-<p>
-<a href="mailto:michaellemmen1@gmail.com">
-michaellemmen1@gmail.com
-</a>
-</p>
+  <p>Contact</p>
+
+  <a href="mailto:michaellemmen1@gmail.com">
+
+    michaellemmen1@gmail.com
+
+  </a>
 
 </footer>
 
+<script>
+
+const paintings = [
+
+  {file: "IMG_1568.jpeg", title: ""},
+
+  {file: "IMG_0051.jpeg", title: ""},
+
+  {file: "IMG_6299.jpeg", title: ""},
+
+  {file: "IMG_6320.jpeg", title: ""},
+
+  {file: "IMG_6355.jpeg", title: ""},
+
+  {file: "IMG_6362.jpeg", title: ""},
+
+  {file: "IMG_6403.jpeg", title: ""},
+
+  {file: "IMG_6408.jpeg", title: ""},
+
+  {file: "IMG_7745.jpeg", title: ""},
+
+  {file: "IMG_7786.jpeg", title: ""},
+
+  {file: "IMG_9121.jpeg", title: ""},
+
+  {file: "IMG_9203.jpeg", title: ""},
+
+  {file: "IMG_9261.jpeg", title: ""},
+
+  {file: "IMG_9678.jpeg", title: ""},
+
+  {file: "IMG_9753.jpeg", title: ""},
+
+  {file: "IMG_0033.jpeg", title: ""},
+
+  {file: "IMG_0676.jpeg", title: ""},
+
+  {file: "IMG_0859.jpeg", title: ""},
+
+  {file: "IMG_0896.jpeg", title: ""}
+
+];
+
+const content = document.getElementById("content");
+
+const selected = new URLSearchParams(location.search).get("painting");
+
+const index = paintings.findIndex(p => p.file === selected);
+
+function paintingURL(painting) {
+
+  return "?painting=" + encodeURIComponent(painting.file);
+
+}
+
+if (index === -1) {
+
+  content.innerHTML = `
+
+    <div class="gallery">
+
+      ${paintings.map(p => `
+
+        <a href="${paintingURL(p)}">
+
+          <img src="${p.file}"
+
+               alt="${p.title || 'Original oil painting by Michael Lemmen'}"
+
+               loading="lazy"
+
+               decoding="async">
+
+        </a>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+} else {
+
+  const p = paintings[index];
+
+  const previous = paintings[(index - 1 + paintings.length) % paintings.length];
+
+  const next = paintings[(index + 1) % paintings.length];
+
+  content.innerHTML = `
+
+    <section class="detail">
+
+      <a class="back" href="./">← All paintings</a>
+
+      <div class="zoom-container" id="zoom">
+
+        <img id="artwork" src="${p.file}"
+
+             alt="${p.title || 'Original oil painting'}">
+
+      </div>
+
+      <div class="details">
+
+        ${p.title ? `<h2>${p.title}</h2>` : ""}
+
+        <p>Original oil painting</p>
+
+        <p class="hint" id="hint"></p>
+
+      </div>
+
+      <nav class="navigation">
+
+        <a href="${paintingURL(previous)}">← Previous</a>
+
+        <a href="${paintingURL(next)}">Next →</a>
+
+      </nav>
+
+    </section>
+
+  `;
+
+  const zoom = document.getElementById("zoom");
+
+  const artwork = document.getElementById("artwork");
+
+  const hint = document.getElementById("hint");
+
+  const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  function moveZoom(event) {
+
+    const rect = zoom.getBoundingClientRect();
+
+    const x = Math.max(0, Math.min(100,
+
+      (event.clientX - rect.left) / rect.width * 100));
+
+    const y = Math.max(0, Math.min(100,
+
+      (event.clientY - rect.top) / rect.height * 100));
+
+    artwork.style.transformOrigin = `${x}% ${y}%`;
+
+  }
+
+  if (desktop) {
+
+    hint.textContent = "Hover over painting to examine brushwork";
+
+    zoom.addEventListener("mouseenter", event => {
+
+      moveZoom(event);
+
+      zoom.classList.add("zoomed");
+
+    });
+
+    zoom.addEventListener("mousemove", moveZoom);
+
+    zoom.addEventListener("mouseleave", () => {
+
+      zoom.classList.remove("zoomed");
+
+    });
+
+  } else {
+
+    hint.textContent = "Tap painting to magnify. Tap again to reset.";
+
+    zoom.addEventListener("click", event => {
+
+      moveZoom(event);
+
+      zoom.classList.toggle("zoomed");
+
+    });
+
+  }
+
+}
+
+</script>
+
 </body>
+
 </html>
