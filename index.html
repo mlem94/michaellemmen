@@ -378,16 +378,18 @@ if (index === -1) {
 
     <section class="detail">
 
-      <a class="back" href="./">← All paintings</a>
-
+      <a class="back" href="./">← All paintings</
       <div class="zoom-container" id="zoom">
 
-        <img id="artwork" src="${p.file}"
+  <a href="${p.file}" target="_blank" rel="noopener">
 
-             alt="${p.title || 'Original oil painting'}">
+    <img id="artwork" src="${p.file}"
 
-      </div>
+         alt="${p.title || 'Original oil painting'}">
 
+  </a>
+
+</div>
       <div class="details">
 
         ${p.title ? `<h2>${p.title}</h2>` : ""}
@@ -410,7 +412,9 @@ if (index === -1) {
 
   `;
 
-  const zoom = document.getElementById("zoom");
+  document.getElementById("hint").textContent =
+
+  "Select painting to view full size.";
 
   const artwork = document.getElementById("artwork");
 
