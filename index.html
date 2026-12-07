@@ -272,6 +272,200 @@ footer {
 
 <script>
 
+
+const catalogue = {
+
+  "IMG_1568.jpeg": {
+
+    title: "Webby’s Beach",
+
+    medium: "Oil on stretched canvas",
+
+    size: "12 × 16"
+
+  },
+
+  "IMG_0051.jpeg": {
+
+    title: "Saturday",
+
+    medium: "Oil on stretched canvas",
+
+    size: "9 × 12"
+
+  },
+
+  "IMG_6299.jpeg": {
+
+    title: "Girl at Game at Dusk",
+
+    medium: "Oil on woodboard",
+
+    size: "5 × 10.5"
+
+  },
+
+  "IMG_6320.jpeg": {
+
+    title: "Girl in Pink",
+
+    medium: "Oil on stretched canvas",
+
+    size: "9 × 12"
+
+  },
+
+  "IMG_6355.jpeg": {
+
+    title: "Willow",
+
+    medium: "Oil on plywood",
+
+    size: "6 × 12"
+
+  },
+
+  "IMG_6362.jpeg": {
+
+    title: "Willow 2",
+
+    medium: "Oil on woodboard",
+
+    size: "10.5 × 5.5"
+
+  },
+
+  "IMG_6403.jpeg": {
+
+    title: "Inwood Dock",
+
+    medium: "Oil on stretched canvas",
+
+    size: "11 × 14"
+
+  },
+
+  "IMG_6408.jpeg": {
+
+    title: "Whisper",
+
+    medium: "Oil on plywood",
+
+    size: "6 × 12"
+
+  },
+
+  "IMG_7745.jpeg": {
+
+    title: "Ice Cream at Game Night at Dusk",
+
+    medium: "Oil on plywood",
+
+    size: "15.5 × 20.5"
+
+  },
+
+  "IMG_7786.jpeg": {
+
+    title: "Sedgemere",
+
+    medium: "Oil on plywood",
+
+    size: "16 × 22.5"
+
+  },
+
+  "IMG_9121.jpeg": {
+
+    title: "Laurel",
+
+    medium: "Oil on wood",
+
+    size: ""
+
+  },
+
+  "IMG_9203.jpeg": {
+
+    title: "Oak Island",
+
+    medium: "Oil on wood",
+
+    size: ""
+
+  },
+
+  "IMG_9261.jpeg": {
+
+    title: "Cousin and Trees",
+
+    medium: "Oil on canvas board",
+
+    size: "12 × 9"
+
+  },
+
+  "IMG_9678.jpeg": {
+
+    title: "Cupsogue",
+
+    medium: "Oil on stretched canvas",
+
+    size: "8 × 10"
+
+  },
+
+  "IMG_9753.jpeg": {
+
+    title: "View from Delivery Driving",
+
+    medium: "Oil on stretched canvas",
+
+    size: "9 × 12"
+
+  },
+
+  "IMG_0033.jpeg": {
+
+    title: "Westhampton",
+
+    medium: "Oil on stretched canvas",
+
+    size: "8 × 10"
+
+  },
+
+  "IMG_0676.jpeg": {
+
+    title: "Kids at the Beach at Dusk",
+
+    medium: "Oil on plywood",
+
+    size: ""
+
+  },
+
+  "IMG_0859.jpeg": {
+
+    title: "Gilgo Beach",
+
+    medium: "Oil on stretched canvas",
+
+    size: "8 × 10"
+
+  },
+
+  "IMG_0896.jpeg": {
+
+    title: "Kids at Union Dock",
+
+    medium: "Oil on woodboard",
+
+    size: ""
+
+  }
+
+};
 const paintings = [
 
   "IMG_1568.jpeg",
@@ -396,17 +590,27 @@ if (index === -1) {
 
       </a>
 
-      <div class="details">
+      
 
-        <h2>Original oil painting</h2>
+<div class="details">
 
-        <p class="hint">
+  <h2><em>${catalogue[file].title}</em></h2>
 
-          Select painting to view full resolution.
+  <p>${catalogue[file].medium}</p>
 
-        </p>
+  ${catalogue[file].size
 
-      </div>
+    ? `<p>${catalogue[file].size} inches</p>`
+
+    : ""}
+
+  <p class="hint">
+
+    Select painting to view full resolution.
+
+  </p>
+
+</div>
 
       <nav class="navigation">
 
