@@ -8,23 +8,17 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Michael Lemmen — Oil Paintings</title>
+<title>Michael Lemmen — Original Oil Paintings</title>
 
 <style>
-
-* {
-
-  box-sizing: border-box;
-
-}
 
 body {
 
   margin: 0;
 
-  background: #fff;
+  background: #ffffff;
 
   color: #222;
 
@@ -36,21 +30,25 @@ header {
 
   text-align: center;
 
-  padding: 50px 20px 30px;
+  padding: 40px 20px 30px;
 
 }
 
 h1 {
 
-  font-size: clamp(28px, 5vw, 42px);
+  font-size: 32px;
+
+  font-weight: normal;
 
   margin: 0 0 10px;
 
 }
 
-.subtitle {
+header p {
 
-  font-size: 17px;
+  font-size: 16px;
+
+  margin: 0;
 
   color: #666;
 
@@ -64,37 +62,27 @@ a {
 
 }
 
-a:hover {
-
-  text-decoration: underline;
-
-}
-
 .gallery {
-
-  width: 100%;
-
-  max-width: 1200px;
-
-  margin: auto;
-
-  padding: 30px;
 
   display: grid;
 
   grid-template-columns: repeat(3, minmax(0, 1fr));
 
-  gap: 28px;
+  gap: 24px;
 
-  align-items: start;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding: 20px;
+
+  align-items: center;
 
 }
 
 .gallery a {
 
   display: block;
-
-  min-width: 0;
 
 }
 
@@ -110,35 +98,13 @@ a:hover {
 
 .detail {
 
-  width: 100%;
+  max-width: 1200px;
 
-  max-width: 1100px;
-
-  margin: auto;
+  margin: 0 auto;
 
   padding: 20px;
 
-}
-
-.back {
-
-  display: inline-block;
-
-  margin-bottom: 25px;
-
-  color: #555;
-
-}
-
-.artwork-link {
-
-  display: block;
-
-  width: 100%;
-
   text-align: center;
-
-  cursor: zoom-in;
 
 }
 
@@ -158,27 +124,21 @@ a:hover {
 
 }
 
-.details {
+.info {
 
-  text-align: center;
+  margin-top: 24px;
 
-  padding: 24px 0;
+  line-height: 1.7;
 
-}
-
-.details h2 {
-
-  font-size: 24px;
-
-  font-weight: normal;
+  font-size: 16px;
 
 }
 
-.hint {
+.painting-title {
 
-  font-size: 14px;
+  font-style: italic;
 
-  color: #777;
+  font-size: 20px;
 
 }
 
@@ -186,13 +146,23 @@ a:hover {
 
   display: flex;
 
-  justify-content: space-between;
+  justify-content: center;
 
-  gap: 20px;
+  align-items: center;
 
-  padding: 25px 0;
+  gap: 30px;
 
-  color: #555;
+  margin: 30px 0;
+
+  font-size: 15px;
+
+}
+
+.navigation a:hover,
+
+footer a:hover {
+
+  text-decoration: underline;
 
 }
 
@@ -200,19 +170,25 @@ footer {
 
   text-align: center;
 
-  padding: 50px 20px;
+  padding: 40px 20px;
 
-  color: #555;
+  font-size: 14px;
 
-  font-size: 15px;
+  color: #666;
 
 }
 
-@media (max-width: 800px) {
+@media (max-width: 600px) {
 
   header {
 
-    padding: 40px 15px 25px;
+    padding: 30px 15px 20px;
+
+  }
+
+  h1 {
+
+    font-size: 28px;
 
   }
 
@@ -220,23 +196,27 @@ footer {
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 16px;
+    gap: 12px;
 
-    padding: 16px;
+    padding: 12px;
 
   }
 
   .detail {
 
-    padding: 15px;
+    padding: 12px;
 
   }
 
   .artwork {
 
-    max-width: 100%;
-
     max-height: none;
+
+  }
+
+  .navigation {
+
+    gap: 24px;
 
   }
 
@@ -252,15 +232,13 @@ footer {
 
   <h1><a href="./">Michael Lemmen</a></h1>
 
-  <div class="subtitle">Original Oil Paintings</div>
+  <p>Original Oil Paintings</p>
 
 </header>
 
 <main id="content"></main>
 
 <footer>
-
-  <p>Contact</p>
 
   <a href="mailto:michaellemmen1@gmail.com">
 
@@ -280,7 +258,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "12 × 16"
+    dimensions: "12 × 16 inches"
 
   },
 
@@ -290,7 +268,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "9 × 12"
+    dimensions: "9 × 12 inches"
 
   },
 
@@ -300,7 +278,7 @@ const catalogue = {
 
     medium: "Oil on woodboard",
 
-    size: "5 × 10.5"
+    dimensions: "5 × 10.5 inches"
 
   },
 
@@ -310,7 +288,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "9 × 12"
+    dimensions: "9 × 12 inches"
 
   },
 
@@ -320,7 +298,7 @@ const catalogue = {
 
     medium: "Oil on plywood",
 
-    size: "6 × 12"
+    dimensions: "6 × 12 inches"
 
   },
 
@@ -330,7 +308,7 @@ const catalogue = {
 
     medium: "Oil on woodboard",
 
-    size: "10.5 × 5.5"
+    dimensions: "10.5 × 5.5 inches"
 
   },
 
@@ -340,7 +318,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "11 × 14"
+    dimensions: "11 × 14 inches"
 
   },
 
@@ -350,7 +328,7 @@ const catalogue = {
 
     medium: "Oil on plywood",
 
-    size: "6 × 12"
+    dimensions: "6 × 12 inches"
 
   },
 
@@ -360,7 +338,7 @@ const catalogue = {
 
     medium: "Oil on plywood",
 
-    size: "15.5 × 20.5"
+    dimensions: "15.5 × 20.5 inches"
 
   },
 
@@ -370,7 +348,7 @@ const catalogue = {
 
     medium: "Oil on plywood",
 
-    size: "16 × 22.5"
+    dimensions: "16 × 22.5 inches"
 
   },
 
@@ -380,7 +358,7 @@ const catalogue = {
 
     medium: "Oil on wood",
 
-    size: ""
+    dimensions: ""
 
   },
 
@@ -390,7 +368,7 @@ const catalogue = {
 
     medium: "Oil on wood",
 
-    size: ""
+    dimensions: ""
 
   },
 
@@ -400,7 +378,7 @@ const catalogue = {
 
     medium: "Oil on canvas board",
 
-    size: "9 × 12"
+    dimensions: "9 × 12 inches"
 
   },
 
@@ -410,7 +388,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "8 × 10"
+    dimensions: "8 × 10 inches"
 
   },
 
@@ -420,7 +398,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "9 × 12"
+    dimensions: "9 × 12 inches"
 
   },
 
@@ -430,7 +408,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "8 × 10"
+    dimensions: "8 × 10 inches"
 
   },
 
@@ -440,7 +418,7 @@ const catalogue = {
 
     medium: "Oil on plywood",
 
-    size: ""
+    dimensions: ""
 
   },
 
@@ -450,7 +428,7 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "8 × 10"
+    dimensions: "8 × 10 inches"
 
   },
 
@@ -460,7 +438,7 @@ const catalogue = {
 
     medium: "Oil on woodboard",
 
-    size: ""
+    dimensions: ""
 
   },
 
@@ -470,17 +448,27 @@ const catalogue = {
 
     medium: "Oil on stretched canvas",
 
-    size: "9 × 12"
+    dimensions: "9 × 12 inches"
 
   },
 
-  "IMG_9554.jpeg": {
+  "IMG_9712.jpeg": {
 
     title: "Summer Weekday",
 
     medium: "Oil on stretched canvas",
 
-    size: "9 × 12"
+    dimensions: "9 × 12 inches"
+
+  },
+
+  "IMG_8975.jpeg": {
+
+    title: "Manorville Study 1",
+
+    medium: "Oil on woodboard",
+
+    dimensions: "8 × 10 inches"
 
   }
 
@@ -528,57 +516,23 @@ const paintings = [
 
   "IMG_0786.jpeg",
 
-  "IMG_9554.jpeg"
+  "IMG_9712.jpeg",
+
+  "IMG_8975.jpeg"
 
 ];
 
+const params = new URLSearchParams(window.location.search);
+
+const painting = params.get("painting");
+
 const content = document.getElementById("content");
 
-const selected = new URLSearchParams(
+if (painting && paintings.includes(painting)) {
 
-  window.location.search
+  const artwork = catalogue[painting];
 
-).get("painting");
-
-const index = paintings.indexOf(selected);
-
-function paintingURL(file) {
-
-  return "?painting=" + encodeURIComponent(file);
-
-}
-
-if (index === -1) {
-
-  content.innerHTML = `
-
-    <div class="gallery">
-
-      ${paintings.map(file => `
-
-        <a href="${paintingURL(file)}">
-
-          <img
-
-            src="${file}"
-
-            alt="Original oil painting by Michael Lemmen"
-
-            loading="lazy"
-
-            decoding="async">
-
-        </a>
-
-      `).join("")}
-
-    </div>
-
-  `;
-
-} else {
-
-  const file = paintings[index];
+  const index = paintings.indexOf(painting);
 
   const previous = paintings[
 
@@ -592,65 +546,65 @@ if (index === -1) {
 
   ];
 
+  document.title = artwork.title + " — Michael Lemmen";
+
   content.innerHTML = `
 
-    <section class="detail">
+    <div class="detail">
 
-      <a class="back" href="./">
+      <a href="${painting}">
 
-        ← All paintings
+        <img class="artwork"
 
-      </a>
+             src="${painting}"
 
-      <a class="artwork-link" href="${file}">
-
-        <img
-
-          class="artwork"
-
-          src="${file}"
-
-          alt="Original oil painting by Michael Lemmen">
+             alt="${artwork.title}">
 
       </a>
 
-      <div class="details">
+      <div class="info">
 
-        <h2><em>${catalogue[file].title}</em></h2>
+        <div class="painting-title">${artwork.title}</div>
 
-        <p>${catalogue[file].medium}</p>
+        <div>${artwork.medium}</div>
 
-        ${catalogue[file].size
-
-          ? `<p>${catalogue[file].size} inches</p>`
-
-          : ""}
-
-        <p class="hint">
-
-          Select painting to view full resolution.
-
-        </p>
+        ${artwork.dimensions ? `<div>${artwork.dimensions}</div>` : ""}
 
       </div>
 
       <nav class="navigation">
 
-        <a href="${paintingURL(previous)}">
+        <a href="?painting=${previous}">← Previous</a>
 
-          ← Previous
+        <a href="./">All paintings</a>
 
-        </a>
-
-        <a href="${paintingURL(next)}">
-
-          Next →
-
-        </a>
+        <a href="?painting=${next}">Next →</a>
 
       </nav>
 
-    </section>
+    </div>
+
+  `;
+
+} else {
+
+  content.innerHTML = `
+
+    <div class="gallery">
+
+      ${paintings.map(file => `
+
+        <a href="?painting=${file}">
+
+          <img src="${file}"
+
+               alt="${catalogue[file].title}">
+
+        </a>
+
+      `).join("")}
+
+    </div>
 
   `;
 
