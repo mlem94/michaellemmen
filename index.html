@@ -272,7 +272,6 @@ footer {
 
 <script>
 
-
 const catalogue = {
 
   "IMG_1568.jpeg": {
@@ -395,36 +394,13 @@ const catalogue = {
 
   },
 
+  "IMG_9261.jpeg": {
 
+    title: "Cousin and Trees",
 
-"IMG_6155.jpeg": {
+    medium: "Oil on canvas board",
 
-  title: "Cousin and Trees",
-
-  medium: "Oil on canvas board",
-
-  size: "9 × 12"
-
-},
-
-"IMG_0786.jpeg": {
-
-  title: "Nor’easter",
-
-  medium: "Oil on stretched canvas",
-
-  size: "9 × 12"
-
-},
-
-"IMG_9554.jpeg": {
-
-  title: "Summer Weekday",
-
-  medium: "Oil on stretched canvas",
-
-  size: "9 × 12"
-
+    size: "9 × 12"
 
   },
 
@@ -486,10 +462,29 @@ const catalogue = {
 
     size: ""
 
+  },
+
+  "IMG_0786.jpeg": {
+
+    title: "Nor’easter",
+
+    medium: "Oil on stretched canvas",
+
+    size: "9 × 12"
+
+  },
+
+  "IMG_9554.jpeg": {
+
+    title: "Summer Weekday",
+
+    medium: "Oil on stretched canvas",
+
+    size: "9 × 12"
+
   }
 
 };
-
 
 const paintings = [
 
@@ -517,7 +512,7 @@ const paintings = [
 
   "IMG_9203.jpeg",
 
-  "IMG_6155.jpeg",
+  "IMG_9261.jpeg",
 
   "IMG_9678.jpeg",
 
@@ -619,27 +614,25 @@ if (index === -1) {
 
       </a>
 
-      
+      <div class="details">
 
-<div class="details">
+        <h2><em>${catalogue[file].title}</em></h2>
 
-  <h2><em>${catalogue[file].title}</em></h2>
+        <p>${catalogue[file].medium}</p>
 
-  <p>${catalogue[file].medium}</p>
+        ${catalogue[file].size
 
-  ${catalogue[file].size
+          ? `<p>${catalogue[file].size} inches</p>`
 
-    ? `<p>${catalogue[file].size} inches</p>`
+          : ""}
 
-    : ""}
+        <p class="hint">
 
-  <p class="hint">
+          Select painting to view full resolution.
 
-    Select painting to view full resolution.
+        </p>
 
-  </p>
-
-</div>
+      </div>
 
       <nav class="navigation">
 
